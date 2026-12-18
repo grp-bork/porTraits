@@ -56,18 +56,6 @@ workflow {
 		}
 	}
 
-	// genomeSPOT
-	genomespot_input_ch = genomes_ch.join(proteins_ch, by: 0)
-
-	genomespot(
-		genomespot_input_ch,
-		"${params.metatraits_models}/GenomeSPOT/models"
-	)
-	
-	all_results_ch = all_results_ch
-		.mix(genomespot.out.predictions)
-
-	
 	if (!params.skip_emapper) {
 		// emapper
 		eggnog_mapper(
@@ -77,42 +65,71 @@ workflow {
 		emapper_ch = eggnog_mapper.out.eggnog
 	}
 
-	emapper2matrix(
-		emapper_ch,
-		params.pfam_clade_map
-	)
-
-	all_results_ch = all_results_ch
-		.mix(emapper2matrix.out.ko_matrix)
-		.mix(emapper2matrix.out.pfam_matrix)
-
-
-	// micropherret
-	micropherret(
-		emapper2matrix.out.ko_matrix,
-		"${params.metatraits_models}/MICROPHERRET"
-	)
-
-	all_results_ch = all_results_ch
-		.mix(micropherret.out.predictions)
-
-	// bacdive-ai
-	bacdive_ai(
-		emapper2matrix.out.pfam_matrix,
-		"${params.metatraits_models}/BacDive-AI/models"
-	)
-
-	all_results_ch = all_results_ch
-		.mix(bacdive_ai.out.predictions)
-
-	// Traitar
-	traitar(
-		emapper2matrix.out.pfam_matrix,
+	analysis_input_ch = genomes_ch
+		.join(proteins_ch, by: 0)
+		.join(emapper_ch, by: 0)
+	
+	traits_analysis(
+		analysis_input_ch,
+		params.pfam_clade_map,
+		"${params.metatraits_models}/GenomeSPOT/models",
+		"${params.metatraits_models}/BacDive-AI/models",
+		"${params.metatraits_models}/MICROPHERRET",
 		"${params.metatraits_models}/Traitar/"
 	)
 
-	all_results_ch = all_results_ch
-		.mix(traitar.out.predictions)
+	all_results_ch = all_results_ch.mix(traits_analysis.out)
+
+	// if (false) {
+	// 	// genomeSPOT
+	// 	genomespot_input_ch = genomes_ch.join(proteins_ch, by: 0)
+
+	// 	genomespot(
+	// 		genomespot_input_ch,
+	// 		"${params.metatraits_models}/GenomeSPOT/models"
+	// 	)
+		
+	// 	all_results_ch = all_results_ch
+	// 		.mix(genomespot.out.predictions)
+
+	// 	emapper2matrix(
+	// 		emapper_ch,
+	// 		params.pfam_clade_map
+	// 	)
+
+	// 	all_results_ch = all_results_ch
+	// 		.mix(emapper2matrix.out.ko_matrix)
+	// 		.mix(emapper2matrix.out.pfam_matrix)
+
+
+	// 	// micropherret
+	// 	micropherret(
+	// 		emapper2matrix.out.ko_matrix,
+	// 		"${params.metatraits_models}/MICROPHERRET"
+	// 	)
+
+	// 	all_results_ch = all_results_ch
+	// 		.mix(micropherret.out.predictions)
+
+	// 	// bacdive-ai
+	// 	bacdive_ai(
+	// 		emapper2matrix.out.pfam_matrix,
+	// 		"${params.metatraits_models}/BacDive-AI/models"
+	// 	)
+
+	// 	all_results_ch = all_results_ch
+	// 		.mix(bacdive_ai.out.predictions)
+
+	// 	// Traitar
+	// 	traitar(
+	// 		emapper2matrix.out.pfam_matrix,
+	// 		"${params.metatraits_models}/Traitar/"
+	// 	)
+
+	// 	all_results_ch = all_results_ch
+	// 		.mix(traitar.out.predictions)
+
+	// }
 
 	collate_results(
 		all_results_ch
