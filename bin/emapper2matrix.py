@@ -75,6 +75,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Generate term-frequency matrices from eggNOG-mapper outputs"
     )
+    parser.add_argument("--sample", required=True, type=str,)
     parser.add_argument(
         '--input-file', nargs='+', required=True,
         help="Paths to one or more eggNOG-mapper .emapper.annotations(.gz) files"
@@ -105,7 +106,8 @@ def main():
     pathlib.Path(args.outdir).mkdir(exist_ok=True, parents=True,)
 
     for path in args.input_file:
-        sample = sample_id_from_path(path)
+        # sample = sample_id_from_path(path)
+        sample = args.sample
         print(f"Processing sample: {sample}")
 
         for annotation in read_emapper_annotations(path, features):

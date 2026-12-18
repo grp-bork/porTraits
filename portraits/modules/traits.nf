@@ -33,7 +33,7 @@ process traits_analysis {
 	set -e -o pipefail
 
 	mkdir -p ${genome_id}/e2m
-	emapper2matrix.py --input-file ${emapper_output} --pfam-map-file ${pfam_clade_map} --outdir ${genome_id}/e2m
+	emapper2matrix.py --sample ${genome_id} --input-file ${emapper_output} --pfam-map-file ${pfam_clade_map} --outdir ${genome_id}/e2m
 
 	mkdir -p ${genome_id}/genomespot/
 	${params.genomespot_python} -m genome_spot.genome_spot \
