@@ -1,3 +1,5 @@
+params.traitar_nvoters = 5
+
 process traits_analysis {
 	label "tiny"
 	tag "${genome_id}"
