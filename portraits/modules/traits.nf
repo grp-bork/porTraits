@@ -13,10 +13,10 @@ process traits_analysis {
 
 
 	output:
-	tuple val(genome_id), path("${genome_id}/genomespot/*.predictions.tsv"), emit: predictions
-	tuple val(genome_id), path("${genome_id}/bacdive_ai/*.BacDiveAI.*.tsv.gz"), emit: predictions
-	tuple val(genome_id), path("${genome_id}/micropherret/*.MICROPHERRET.*.tsv.gz"), emit: predictions
-	tuple val(genome_id), path("${genome_id}/traitar/*.tsv.gz"), emit: predictions
+	tuple val(genome_id), path("${genome_id}/genomespot/*.predictions.tsv"), emit: genomespot_predictions
+	tuple val(genome_id), path("${genome_id}/bacdive_ai/*.BacDiveAI.*.tsv.gz"), emit: bacdive_ai_predictions
+	tuple val(genome_id), path("${genome_id}/micropherret/*.MICROPHERRET.*.tsv.gz"), emit: micropherret_predictions
+	tuple val(genome_id), path("${genome_id}/traitar/*.tsv.gz"), emit: traitar_predictions
 	tuple val(genome_id), path("${genome_id}/e2m/*.KEGG_ko.tsv.gz"), emit: ko_matrix, optional: true
 	tuple val(genome_id), path("${genome_id}/e2m/*.PFAMs.tsv.gz"), emit: pfam_matrix, optional: true
 
