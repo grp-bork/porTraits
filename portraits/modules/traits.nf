@@ -24,9 +24,9 @@ process traits_analysis {
 
 
 	script:
-	def pfam_matrix = "${genome_id}/e2m/${genome_id}.annotation.tsv.emapper.PFAMs.tsv.gz"
+	def pfam_matrix = "${genome_id}/e2m/${genome_id}.emapper.PFAMs.tsv.gz"
 	// SAMEA112490496.psa_megahit.semibin.00107.annotation.tsv.emapper.PFAMs.tsv.gz
-	def ko_matrix = "${genome_id}/e2m/${genome_id}.annotation.tsv.emapper.KEGG_ko.tsv.gz"
+	def ko_matrix = "${genome_id}/e2m/${genome_id}.emapper.KEGG_ko.tsv.gz"
 	// SAMEA112490496.psa_megahit.semibin.00107.annotation.tsv.emapper.KEGG_ko.tsv.gz
 
 	"""
