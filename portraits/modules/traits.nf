@@ -6,10 +6,10 @@ process traits_analysis {
 	input:
 	tuple val(genome_id), path(genome_fasta), path(proteins), path(emapper_output)  //, path(pfam_matrix), path(ko_matrix)
 	path(pfam_clade_map)
-	path(genomespot_models)
-	path(bacdive_ai_models)
-	path(micropherret_models)
-	path(traitar_models)
+	path("genomespot_models")
+	path("bacdive_ai_models")
+	path("micropherret_models")
+	path("traitar_models")
 
 
 	output:
@@ -35,20 +35,20 @@ process traits_analysis {
 
 	mkdir -p ${genome_id}/genomespot/
 	${params.genomespot_python} -m genome_spot.genome_spot \
-	--models ${genomespot_models} \
+	--models genomespot_models/ \
     --contigs ${genome_fasta} \
     --proteins ${proteins} \
     --output ${genome_id}/genomespot/${genome_id}.genomespot
 
 
 	mkdir -p ${genome_id}/bacdive_ai/
-	PFAM2BacDive-AI.py --pfam-matrix ${pfam_matrix} --model-dir ${bacdive_ai_models} --outdir ${genome_id}/bacdive_ai
+	PFAM2BacDive-AI.py --pfam-matrix ${pfam_matrix} --model-dir bacdive_ai_models/ --outdir ${genome_id}/bacdive_ai
 
 	find ${genome_id}/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
 
 
 	mkdir -p ${genome_id}/micropherret/
-	KO2MICROPHERRET.py --ko-matrix ${ko_matrix} --model-dir ${micropherret_models} --outdir ${genome_id}/micropherret &> warnings.txt || :
+	KO2MICROPHERRET.py --ko-matrix ${ko_matrix} --model-dir micropherret_models/ --outdir ${genome_id}/micropherret &> warnings.txt || :
 
 	if [[ ! -f ${genome_id}/micropherret/MICROPHERRET.prob.tsv.gz ]]; then
 	  touch warnings.txt
@@ -58,7 +58,7 @@ process traits_analysis {
 	find ${genome_id}/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
 
 	mkdir -p ${genome_id}/traitar/
-	PFAM2Traitar.py --pfam-matrix ${pfam_matrix} --model-dir ${traitar_models} --outdir ${genome_id}/traitar/ --voters ${params.traitar_nvoters}
+	PFAM2Traitar.py --pfam-matrix ${pfam_matrix} --model-dir traitar_models/ --outdir ${genome_id}/traitar/ --voters ${params.traitar_nvoters}
 
 	find ${genome_id}/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
 
