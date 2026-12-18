@@ -46,7 +46,7 @@ process traits_analysis {
 	mkdir -p ${genome_id}/bacdive_ai/
 	PFAM2BacDive-AI.py --pfam-matrix ${pfam_matrix} --model-dir bacdive_ai_models/ --outdir ${genome_id}/bacdive_ai
 
-	find ${genome_id}/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
+	find ${genome_id}/bacdive_ai/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
 
 
 	mkdir -p ${genome_id}/micropherret/
@@ -57,12 +57,12 @@ process traits_analysis {
 	  gzip -c warnings.txt > ${genome_id}/micropherret/MICROPHERRET.prob.tsv.gz
 	fi
 
-	find ${genome_id}/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
+	find ${genome_id}/micropherret -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
 
 	mkdir -p ${genome_id}/traitar/
 	PFAM2Traitar.py --pfam-matrix ${pfam_matrix} --model-dir traitar_models/ --outdir ${genome_id}/traitar/ --voters ${params.traitar_nvoters}
 
-	find ${genome_id}/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
+	find ${genome_id}/traitar/ -type f | xargs -I{} sh -c 'mv {} \$(dirname {})/${genome_id}.\$(basename {})'
 
 	sleep 300
 	"""
