@@ -10,6 +10,8 @@ include { collate_results } from "./portraits/modules/collate"
 
 include { portraits_taxonomy } from "./portraits/workflows/taxonomy"
 
+include { traits_analysis} from "./portraits/modules/traits"
+
 params.file_pattern = "**.{fna,fasta,fa,fna.gz,fasta.gz,fa.gz}"
 
 
