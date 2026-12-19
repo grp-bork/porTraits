@@ -293,7 +293,11 @@ def main():
 				data_frames.append(pc.process_genomespot_outputs(files[0], genome))
 		else:
 			for genome, files in genomes.items():
-				data_frames.append(pc.process_predictor_outputs(tool, files["binary"], files["prob"]))
+				binary_file, prob_file = files.get("binary"), files.get("prob")
+				if binary_file is not None and prob_file is not None:
+					data_frames.append(pc.process_predictor_outputs(tool, binary_file, prob_file))
+				else:
+					print(f"WARNING: {genome}::{tool} does not have all files associated: {binary_file=} {prob_file=}")
 
 	if not data_frames:
 		raise ValueError("No data frames found.")
