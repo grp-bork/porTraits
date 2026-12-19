@@ -80,7 +80,11 @@ workflow {
 		"${params.metatraits_models}/Traitar/"
 	)
 
-	all_results_ch = all_results_ch.mix(traits_analysis.out)
+	all_results_ch = all_results_ch
+		.mix(traits_analysis.out.genomespot_predictions)
+		.mix(traits_analysis.out.bacdive_ai_predictions)
+		.mix(traits_analysis.out.micropherret_predictions)
+		.mix(traits_analysis.out.traitar_predictions)
 
 	// if (false) {
 	// 	// genomeSPOT
